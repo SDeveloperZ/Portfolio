@@ -42,11 +42,19 @@ const endpoint = (url) => {
   return "https://api.microlink.io/?" + q
 }
 
-async function capture({ slug, url }) {
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+async function capture({ slug, url }, attempt = 1) {
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), 60_000)
   try {
     const res = await fetch(endpoint(url), { signal: ctrl.signal, redirect: "follow" })
+    // The free tier answers 429 when calls come too close together.
+    if (res.status === 429 && attempt < 3) {
+      clearTimeout(timer)
+      await sleep(4000 * attempt)
+      return capture({ slug, url }, attempt + 1)
+    }
     const type = res.headers.get("content-type") ?? ""
     if (!res.ok || !type.startsWith("image/")) throw new Error(`HTTP ${res.status} ${type}`)
     const buf = Buffer.from(await res.arrayBuffer())
@@ -69,9 +77,8 @@ async function capture({ slug, url }) {
 
 await fs.mkdir(OUT, { recursive: true })
 let ok = 0
-// Two at a time keeps us inside the free tier's concurrency.
-for (let i = 0; i < targets.length; i += 2) {
-  const results = await Promise.all(targets.slice(i, i + 2).map(capture))
-  ok += results.filter(Boolean).length
+// One at a time: the free tier rate-limits parallel calls.
+for (const target of targets) {
+  if (await capture(target)) ok += 1
 }
 console.log(`[capture] ${ok}/${targets.length} live screenshots`)
