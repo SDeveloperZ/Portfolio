@@ -9,6 +9,12 @@ export type Project = {
   highlights: string[]
   stack: string[]
   location?: string
+  /**
+   * false: no reemplazar la imagen del repo por una captura en vivo. Para
+   * sitios cuya portada se arma con animaciones y una captura la agarra a
+   * medio cargar.
+   */
+  capture?: false
 }
 
 /**
@@ -57,6 +63,9 @@ export const projects: Project[] = [
     name: "Terminal Quilmes",
     category: "Sitio oficial · Transporte",
     url: "https://terminalquilmes.com",
+    // El hero del sitio es un parallax que entra animado: la captura salía
+    // con el cielo en negro. Usamos la foto armada con sus mismas capas.
+    capture: false,
     domain: "terminalquilmes.com",
     summary:
       "Sitio oficial de la Terminal de Ómnibus de Quilmes: empresas, destinos y pasajes de micro, guía de encomiendas paso a paso y un hero con parallax.",

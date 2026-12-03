@@ -22,9 +22,18 @@ if (process.env.SKIP_CAPTURE) {
 }
 
 const src = await fs.readFile(path.join(ROOT, "lib", "projects.ts"), "utf8")
-const all = [...src.matchAll(/slug:\s*"([^"]+)"[\s\S]*?url:\s*"([^"]+)"/g)].map((m) => ({ slug: m[1], url: m[2] }))
+const all = src
+  .split(/\n  \{\n/)
+  .map((block) => ({
+    slug: block.match(/slug:\s*"([^"]+)"/)?.[1],
+    url: block.match(/url:\s*"([^"]+)"/)?.[1],
+    skip: /capture:\s*false/.test(block),
+  }))
+  .filter((p) => p.slug && p.url)
+for (const p of all) if (p.skip) console.log(`[capture] ${p.slug}: capture off, keeping committed image`)
 const only = process.argv.slice(2)
-const targets = only.length ? all.filter((p) => only.includes(p.slug)) : all
+const live = all.filter((p) => !p.skip)
+const targets = only.length ? live.filter((p) => only.includes(p.slug)) : live
 
 const endpoint = (url) => {
   const q = new URLSearchParams({
