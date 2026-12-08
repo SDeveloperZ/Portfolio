@@ -108,4 +108,61 @@ export const projects: Project[] = [
     highlights: ["Auth y RLS por empresa", "Panel de gestión", "Cotizaciones con vencimiento"],
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
   },
+  {
+    slug: "brandycream",
+    name: "Brandy Cream",
+    category: "Heladería artesanal",
+    url: "https://brandy-cream.vercel.app",
+    domain: "brandy-cream.vercel.app",
+    summary:
+      "Web para una heladería artesanal de Ezeiza: sabores, promos, delivery y pedidos por WhatsApp, con una escena animada en canvas de fondo.",
+    highlights: ["Escena animada en canvas", "Pedidos por WhatsApp", "Promos y delivery"],
+    stack: ["HTML", "CSS", "JavaScript", "Vercel"],
+    location: "Ezeiza",
+  },
+  {
+    slug: "elgigante",
+    name: "El Gigante de Burzaco",
+    category: "Frutería y verdulería",
+    url: "https://el-gigante-de-burzaco.vercel.app",
+    domain: "el-gigante-de-burzaco.vercel.app",
+    summary:
+      "Sitio para una frutería y verdulería con autoservicio: variedad, horarios, teléfono y ubicación, con los datos reales de su perfil de Google Maps.",
+    highlights: ["Datos del perfil de Google", "Horarios y contacto a mano", "Sitio estático, carga instantánea"],
+    stack: ["HTML", "CSS", "JavaScript", "Vercel"],
+    location: "Burzaco",
+  },
+  {
+    slug: "pepasyaiza",
+    name: "Pepas Yaiza",
+    category: "Tienda online · Pedidos por WhatsApp",
+    url: "https://pepas-yaiza.vercel.app",
+    domain: "pepas-yaiza.vercel.app",
+    summary:
+      "Tienda para un emprendimiento de pepas y galletitas artesanales: catálogo de 27 productos, carrito con total y pedido armado que se envía por WhatsApp.",
+    highlights: ["Carrito con total en pesos", "Buscador y filtros por categoría", "Modo claro y oscuro"],
+    stack: ["HTML", "CSS", "JavaScript", "Vercel"],
+  },
+  {
+    slug: "rivanote",
+    name: "RivaNote",
+    category: "App · Tablero tipo Trello gratis",
+    url: "https://rivanote.vercel.app",
+    domain: "rivanote.vercel.app",
+    summary:
+      "Alternativa gratis a Trello: tableros, listas y tarjetas con arrastrar y soltar, checklist, vencimientos, calendario, automatizaciones e IA para resumir y armar tareas.",
+    highlights: ["Vistas tablero, calendario y tabla", "Sincroniza con Supabase", "IA y PWA instalable"],
+    stack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+  },
+  {
+    slug: "nexia",
+    name: "NexIA",
+    category: "CRM de prospección",
+    url: "https://nexia-gba.vercel.app",
+    domain: "nexia-gba.vercel.app",
+    summary:
+      "CRM propio para encontrar y contactar negocios del GBA: más de 350 negocios con prioridad según su presencia web, mensajes de WhatsApp por rubro y seguimientos automáticos.",
+    highlights: ["Seguimientos automáticos", "Mensajes por rubro a un clic", "Login privado con RLS"],
+    stack: ["Next.js", "TypeScript", "Supabase", "Vitest"],
+  },
 ]
