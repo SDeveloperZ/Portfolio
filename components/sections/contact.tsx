@@ -1,5 +1,7 @@
 import { ArrowUpRight, Mail } from "lucide-react"
 
+import { WHATSAPP_URL, WHATSAPP_DISPLAY, WhatsappIcon } from "@/components/whatsapp"
+
 import { Button } from "@/components/ui/button"
 
 const EMAIL = "sergiolopez403@gmail.com"
@@ -17,6 +19,7 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
 )
 
 const channels = [
+  { href: WHATSAPP_URL, label: "WhatsApp", value: WHATSAPP_DISPLAY, icon: WhatsappIcon },
   { href: `mailto:${EMAIL}`, label: "Email", value: EMAIL, icon: Mail },
   { href: "https://www.linkedin.com/in/lopezsd/", label: "LinkedIn", value: "in/lopezsd", icon: LinkedinIcon },
   { href: "https://github.com/SDeveloperZ", label: "GitHub", value: "SDeveloperZ", icon: GithubIcon },
@@ -39,12 +42,20 @@ export function Contact() {
             <p className="mt-5 max-w-md text-lg text-muted-foreground text-pretty">
               Contame qué necesitás y te respondo con una propuesta concreta, tiempos y presupuesto.
             </p>
-            <Button asChild size="lg" className="mt-8">
-              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Proyecto web")}`}>
-                Escribime
-                <ArrowUpRight aria-hidden="true" />
-              </a>
-            </Button>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  <WhatsappIcon className="size-4" />
+                  Escribime por WhatsApp
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("Proyecto web")}`}>
+                  Mandame un email
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
           </div>
           <ul className="grid gap-3">
             {channels.map(({ href, label, value, icon: Icon }) => (
