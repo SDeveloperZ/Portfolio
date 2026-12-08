@@ -59,9 +59,9 @@ async function capture({ slug, url }, attempt = 1) {
   try {
     const res = await fetch(endpoint(url), { signal: ctrl.signal, redirect: "follow" })
     // The free tier answers 429 when calls come too close together.
-    if (res.status === 429 && attempt < 3) {
+    if (res.status === 429 && attempt < 5) {
       clearTimeout(timer)
-      await sleep(4000 * attempt)
+      await sleep(8000 * attempt)
       return capture({ slug, url }, attempt + 1)
     }
     const type = res.headers.get("content-type") ?? ""
